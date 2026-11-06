@@ -3,11 +3,18 @@ public class Brick {
     private double y;
     private String color;
     private boolean isItDestroyed;
-    public Brick(double x,double y,String color){
+    private double width;
+    private double height;
+    public Brick(double x,double y,String color,double width,double height){
+        this.width=width;
+        this.height=height;
         this.isItDestroyed=false;
         this.color=color;
         this.x=x;
         this.y=y;
+    }
+    public void gotHit(){
+        this.isItDestroyed=true;
     }
     public double getBrickX() {
         return this.x;
@@ -23,5 +30,11 @@ public class Brick {
     }
     public boolean isItDestroyed() {
         return isItDestroyed;
+    }
+    public double getHeight() {
+        return height;
+    }
+    public double getWidth() {
+        return width;
     }
 }

@@ -2,26 +2,28 @@ public class CollisionDetector {
     private CollisionDetector(){
 
     }
-    public static int didTheseTwoCollide(Ball ball,Brick brick){
+    public static boolean[] didTheseTwoCollide(Ball ball,Brick brick){
+        if (brick.isItDestroyed()) return new boolean[] {false,false};
+        
         double ballRight=ball.getX()+(2*ball.getRaduis());
         double brickLeft=brick.getBrickX();
         double ballLeft=ball.getX();
-        double brickRight=brick.getBrickX()+Constants.brickWidth;
+        double brickRight=brick.getBrickX()+brick.getWidth();
         double ballBottom=ball.getY()+(2*ball.getRaduis());
         double brickTop=brick.getBrickY();
         double ballTop=ball.getY();
-        double brickBottom=brick.getBrickY()+Constants.brickHeight;
+        double brickBottom=brick.getBrickY()+brick.getHeight();
         boolean didCollide= (ballRight > brickLeft) &&
                 (ballLeft < brickRight) &&
                 (ballBottom > brickTop) &&
                 (ballTop < brickBottom);
-        if (!didCollide) return 0;
-        
-        double overlapX = Math.min(ballRight - brickLeft, brickRight - ballLeft);
-        double overlapY = Math.min(ballBottom - brickTop, brickBottom - ballTop);
-
-        return (overlapX < overlapY) ? 1 : 2;
-        //0: No Collision, 1:Hoirzantal Collision 2:Vertical Collision
+        if (!didCollide){
+            return new boolean[] {false,false};
+        }
+        return new boolean[] {true,isItVerticalCOllision(Math.min(ballRight - brickLeft, brickRight - ballLeft), Math.min(ballBottom - brickTop, brickBottom - ballTop))};
+    }
+    private static boolean isItVerticalCOllision(double overlapX,double overlapY){
+        return (overlapX < overlapY) ? false : true;
     }
     public static boolean didTheseTwoCollide(Ball ball,Paddle paddle){
         double ballRight=ball.getX()+(2*ball.getRaduis());

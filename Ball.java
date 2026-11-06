@@ -21,6 +21,12 @@ public class Ball {
     public void hitBrick(){
 
     }
+    public void goBackInX(){
+        this.vx=-this.vx;
+    }
+    public void goBackInY(){
+        this.vy=-this.vy;
+    }
     public double getX() {
         return x;
     }
