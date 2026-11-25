@@ -1,3 +1,5 @@
+import java.awt.Color;
+
 public class Brick {
     private double x;
     private double y;
@@ -22,8 +24,15 @@ public class Brick {
     public double getBrickY() {
         return this.y;
     }
-    public String getColor() {
-        return this.color;
+    public Color getColor() {
+        switch (this.color.toUpperCase()) {
+            case "RED": return Color.RED;
+            case "BLUE": return Color.BLUE;
+            case "GREEN": return Color.GREEN;
+            case "YELLOW": return Color.YELLOW;
+            case "ORANGE": return Color.ORANGE;
+            default: return Color.GRAY;
+        }
     }
     public boolean isItDestroyed() {
         return isItDestroyed;
