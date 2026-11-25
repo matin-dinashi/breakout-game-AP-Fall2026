@@ -12,5 +12,9 @@ public final class Constants{
     public static final double paddleHeight=15.0;
     public static final double paddleYPos=545;
     public static final double[] paddleXInterval={0,700};
-    public static final double ballRadius=6.0;
+    public static final double ballRadius=8.0;
+    public static final double initialBallSpeed=6.0;
+    public static final double paddleSpeed=8.0;
+    public static final int howManyChances=3;
+
 }

@@ -13,7 +13,7 @@ public class Brick {
         this.x=x;
         this.y=y;
     }
-    public void gotHit(){
+    public void hit(){
         this.isItDestroyed=true;
     }
     public double getBrickX() {
@@ -24,9 +24,6 @@ public class Brick {
     }
     public String getColor() {
         return this.color;
-    }
-    public void destroyBrick(){
-        this.isItDestroyed=true;
     }
     public boolean isItDestroyed() {
         return isItDestroyed;
