@@ -2,7 +2,7 @@ public final class Constants{
     private Constants(){}
     public static final double canvasWidth=800.0;
     public static final double canvasHeight=600.0;
-    public static final double headingBarHeight=50.0;
+    public static final double headingBarHeight=35.0;
     public static final int tick=60;
     public static final int gridRows=5;
     public static final int gridColumns=8;
@@ -19,5 +19,6 @@ public final class Constants{
     public static final int howManyChances=3;
     public static final double heartsDiameter=12.0;
     public static final double heatsGap=8.0;
+    public static final double gridMarginFromTop=60.0;
 
 }
