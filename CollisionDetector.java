@@ -23,8 +23,8 @@ public class CollisionDetector {
         if (!didCollide){
             return CollisionType.NONE;
         }
-        if (isItVerticalCOllision(Math.min(ballRight - brickLeft, brickRight - ballLeft), Math.min(ballBottom - brickTop, brickBottom - ballTop))) return CollisionType.HORIZONTALLY;
-        else return CollisionType.VERTICALLY;
+        if (isItVerticalCOllision(Math.min(ballRight - brickLeft, brickRight - ballLeft), Math.min(ballBottom - brickTop, brickBottom - ballTop))) return CollisionType.VERTICALLY;
+        else return CollisionType.HORIZONTALLY;
     }
     private static boolean isItVerticalCOllision(double overlapX,double overlapY){
         return (overlapX < overlapY) ? false : true;

@@ -10,13 +10,13 @@ public class Paddle {
         this.width=width;
     }
     public void movePaddleToRight(double dx){
-        if (!(x+dx+this.width<=Constants.paddleXInterval[1])){
-            //move
+        if ((x+dx<=Constants.paddleXInterval[1])){
+            x+=dx;
         }
     }
     public void movePaddleToLeft(double dx){
-        if (!(x-dx<=Constants.paddleXInterval[0])){
-            //move
+        if ((x-dx>=Constants.paddleXInterval[0])){
+            x-=dx;
         }
     }
     public double getX() {
