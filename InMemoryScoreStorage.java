@@ -4,6 +4,6 @@ public class InMemoryScoreStorage implements HighScoreStorage{
         return record;
     }
     public void saveHighScore(int newRecord){
-        record=newRecord;
+        if (newRecord > record) record=newRecord;
     }
 }

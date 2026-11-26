@@ -3,6 +3,8 @@ import java.awt.Font;
 import acm.graphics.*;
 
 public class BreakOutCanvas extends GCanvas{
+    private GRect paddleRect=new GRect((Constants.canvasWidth-Constants.paddleWidth)/2.0, Constants.paddleYPos,Constants.paddleWidth,Constants.paddleHeight);
+    private GOval ballOval=new GOval(Constants.canvasWidth/2.0-Constants.ballRadius, Constants.paddleYPos-2*Constants.ballRadius,2*Constants.ballRadius,2*Constants.ballRadius);
     public BreakOutCanvas(int lives, int score, int record){
         //ساخت خود کنواس
         setSize((int) Constants.canvasWidth,(int) Constants.canvasHeight);
@@ -43,6 +45,15 @@ public class BreakOutCanvas extends GCanvas{
             }
             add(heart);
         }
+
+        paddleRect.setFilled(true);
+        paddleRect.setColor(Color.WHITE);
+        
+        ballOval.setFilled(true);
+        ballOval.setFillColor(Color.RED);
+        ballOval.setColor(Color.RED);
+        add(ballOval);
+        add(paddleRect);
     }
     public void drawTheGrid(Brick[][] bricks) {
         for (int i = 0; i < bricks.length; i++) {
