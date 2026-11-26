@@ -2,7 +2,8 @@ public class GameEngine {
     private Ball ball=new Ball(Constants.ballRadius, Constants.canvasWidth/2-Constants.ballRadius, Constants.paddleYPos-2*Constants.ballRadius, 0, 0);
     private Paddle paddle=new Paddle((Constants.canvasWidth-Constants.paddleWidth)/2.0, Constants.paddleYPos, Constants.paddleHeight, Constants.paddleWidth);
     private Brick[][] bricks=new Brick[Constants.gridRows][Constants.gridColumns];
-    
+    private InMemoryScoreStorage recordStorage=new InMemoryScoreStorage();
+
     public enum GameState {
     READY,
     RUNNING,
