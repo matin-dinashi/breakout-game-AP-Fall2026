@@ -1,9 +1,18 @@
-public class GameEngine {
+import java.awt.RenderingHints.Key;
+import java.awt.event.KeyEvent;
+import acm.graphics.GCanvas;
+import acm.program.GraphicsProgram;
+
+public class GameEngine extends GraphicsProgram{
+
+    public static final int APPLICATION_WIDTH = (int) Constants.canvasWidth;
+    public static final int APPLICATION_HEIGHT = (int) Constants.canvasHeight;
+
     private Ball ball=new Ball(Constants.ballRadius, Constants.canvasWidth/2-Constants.ballRadius, Constants.paddleYPos-2*Constants.ballRadius, 0, 0);
     private Paddle paddle=new Paddle((Constants.canvasWidth-Constants.paddleWidth)/2.0, Constants.paddleYPos, Constants.paddleHeight, Constants.paddleWidth);
     private Brick[][] bricks=new Brick[Constants.gridRows][Constants.gridColumns];
     private InMemoryScoreStorage recordStorage=new InMemoryScoreStorage();
-
+    private BreakOutCanvas canvas;
     public enum GameState {
     READY,
     RUNNING,
@@ -12,10 +21,6 @@ public class GameEngine {
     VICTORY
     }
     private GameState gameState;
-    public GameEngine(){
-        gameState=GameState.READY;
-        createAFreshGrid();
-    }
 
     public void createAFreshGrid(){
         double startX = (Constants.canvasWidth-((Constants.gridColumns-1)*(Constants.gridGaps)+(Constants.gridColumns * Constants.brickWidth)))/2.0;
@@ -28,5 +33,67 @@ public class GameEngine {
                 bricks[i][j] = new Brick(x, y, BreakOutCanvas.decideTheColor(i).toString(), Constants.brickWidth, Constants.brickHeight);
             }
         }
+    }
+    public static void main(String[] args) {
+        new GameEngine().start(args);
+    }
+    @Override
+    public void init() {
+        gameState=GameState.READY;
+        createAFreshGrid();
+        remove(getGCanvas());
+        canvas =new BreakOutCanvas(Constants.howManyChances, 0, recordStorage.loadHighScore());
+        add(canvas);
+
+        addKeyListeners();
+        canvas.addKeyListener(this);
+        canvas.setFocusable(true);
+        canvas.requestFocus();
+    }
+    @Override
+    public void run(){
+        while (1==1) {
+            
+        }
+    }
+    @Override 
+    public void keyPressed(KeyEvent e){
+        switch (e.getKeyCode()) {
+            case KeyEvent.VK_LEFT:
+                if(gameState==GameState.READY || gameState==GameState.RUNNING){
+                    paddle.movePaddleToLeft(Constants.paddleSpeed);
+                    if (gameState==GameState.READY){
+                        ball.setX((paddle.getX()+paddle.getWidth())/2.0-ball.getRadius());
+                    }
+                }
+                break;
+            case KeyEvent.VK_RIGHT:
+                if(gameState==GameState.READY || gameState==GameState.RUNNING){
+                    paddle.movePaddleToRight(Constants.paddleSpeed);
+                    if (gameState==GameState.READY){
+                        ball.setX((paddle.getX()+paddle.getWidth())/2.0-ball.getRadius());
+                    }
+                }
+                break;
+            case KeyEvent.VK_SPACE:
+                if(gameState==GameState.READY){
+                    ball.setVx(0);
+                    ball.setVy(-Constants.initialBallSpeed);
+                    gameState=GameState.RUNNING;
+                }
+                break;
+            case KeyEvent.VK_P:
+                if(gameState==GameState.RUNNING) gameState=GameState.PAUSED;
+                else if(gameState==GameState.PAUSED) gameState=GameState.RUNNING;
+                break;
+            case KeyEvent.VK_R:
+                resetTheGame();
+                break;
+            default:
+                break;
+        }
+    }
+    private void resetTheGame(){
+        gameState=GameState.READY;
     }
 }

@@ -71,7 +71,7 @@ public class BreakOutCanvas extends GCanvas{
     private void drawTheGrid() {
     double totalGridWidth = (Constants.gridColumns*Constants.brickWidth)+((Constants.gridColumns-1)*Constants.gridGaps);
     double startX=(Constants.canvasWidth-totalGridWidth)/2.0;
-    double startY=Constants.gridMarginFromTop;
+    double startY=Constants.headingBarHeight+Constants.gridMarginFromTop;
 
     for (int i = 0; i < brickRects.length; i++) {
         for (int j = 0; j < brickRects[0].length; j++) {
