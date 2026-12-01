@@ -25,6 +25,8 @@ public class GameEngine extends GraphicsProgram{
     }
     private GameState gameState;
 
+    private int numberOfRemainigBricks=Constants.gridColumns*Constants.gridRows;
+
     public void createAFreshGrid(){
         double startX = (Constants.canvasWidth-((Constants.gridColumns-1)*(Constants.gridGaps)+(Constants.gridColumns * Constants.brickWidth)))/2.0;
         double startY = Constants.headingBarHeight+Constants.gridMarginFromTop;
@@ -62,10 +64,17 @@ public class GameEngine extends GraphicsProgram{
                 if(CollisionDetector.didTheseTwoCollide(ball,paddle)){
                     changeBallDirection();
                 }
+                if(ball.getY()>=Constants.canvasHeight){
+                    lives--;
+                    ball.setX(paddle.getX()+paddle.getWidth()/2.0-ball.getRadius());
+                    ball.setY(paddle.getY()-2*ball.getRadius());
+                    gameState=GameState.READY;
+                }
                 for (int i=0;i<Constants.gridRows;i++){
                     for (int j=0;j<Constants.gridColumns;j++){
                         if (CollisionDetector.didTheseTwoCollide(ball, bricks[i][j])!=CollisionDetector.CollisionType.NONE)
                         {
+                            numberOfRemainigBricks--;
                             if(CollisionDetector.didTheseTwoCollide(ball, bricks[i][j])==CollisionDetector.CollisionType.VERTICALLY){
                                 ball.setVy(-ball.getVy());
                             }
@@ -74,10 +83,19 @@ public class GameEngine extends GraphicsProgram{
                             }
                             if (!bricks[i][j].isItDestroyed()) bricks[i][j].hit();
                             score+=100;
+                            break;
                         }
                     }
                 }
                 ball.move();
+                
+                if(lives==0) {
+                    recordStorage.saveHighScore(score);
+                    gameState=GameState.GAME_OVER;
+                }else if(numberOfRemainigBricks==0){
+                    recordStorage.saveHighScore(score);
+                    gameState=GameState.VICTORY;
+                }
             }
             canvas.updateView(paddle,ball,bricks,lives,score,recordStorage.loadHighScore(),gameState);
             pause(1000/60);
@@ -125,8 +143,10 @@ public class GameEngine extends GraphicsProgram{
         createAFreshGrid();
         score=0;
         paddle.setX((Constants.paddleXInterval[0]+Constants.paddleXInterval[1])/2.0);
-        ball.setX(paddle.getX()+paddle.getWidth()/2.0);
+        ball.setX(paddle.getX()+paddle.getWidth()/2.0-ball.getRadius());
         ball.setY(paddle.getY() - 2 * ball.getRadius());
+        lives=Constants.howManyChances;
+        numberOfRemainigBricks=Constants.gridColumns*Constants.gridRows;                   
     }
     private void changeBallDirection(){
         double deltaX=ball.getX()+ball.getRadius()-(paddle.getX()+paddle.getWidth()/2.0);

@@ -128,8 +128,10 @@ public class BreakOutCanvas extends GCanvas{
                     break;
                 case GAME_OVER:
                     gameStatLabel.setLabel("GAME OVER. press R to play again.");
+                    break;
                 case VICTORY:
                     gameStatLabel.setLabel("VICTORY! press R to play again.");
+                    break;
                 default:
                     break;
             }

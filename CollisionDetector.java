@@ -48,6 +48,6 @@ public class CollisionDetector {
         return !(ball.getX()<=Constants.canvasWidth && ball.getX()>0);
     }
     public static boolean didTheBallHitTheWallVertically(Ball ball){
-        return !(ball.getY()<=Constants.canvasHeight-2*ball.getRadius() && ball.getY()>Constants.headingBarHeight);
+        return !(ball.getY()>Constants.headingBarHeight);
     }
 }
