@@ -13,6 +13,9 @@ public class GameEngine extends GraphicsProgram{
     private Brick[][] bricks=new Brick[Constants.gridRows][Constants.gridColumns];
     private InMemoryScoreStorage recordStorage=new InMemoryScoreStorage();
     private BreakOutCanvas canvas;
+
+    private int score=0;
+    private int lives=Constants.howManyChances;
     public enum GameState {
     READY,
     RUNNING,
@@ -42,7 +45,7 @@ public class GameEngine extends GraphicsProgram{
         gameState=GameState.READY;
         createAFreshGrid();
         remove(getGCanvas());
-        canvas =new BreakOutCanvas(Constants.howManyChances, 0, recordStorage.loadHighScore());
+        canvas =new BreakOutCanvas(Constants.howManyChances, score, recordStorage.loadHighScore());
         add(canvas);
 
         addKeyListeners();
@@ -53,7 +56,31 @@ public class GameEngine extends GraphicsProgram{
     @Override
     public void run(){
         while (1==1) {
-            
+            if (gameState==GameState.RUNNING){
+                if (CollisionDetector.didTheBallHitTheWallHorizantally(ball)) ball.setVx(-ball.getVx());
+                if (CollisionDetector.didTheBallHitTheWallVertically(ball)) ball.setVy(-ball.getVy());
+                if(CollisionDetector.didTheseTwoCollide(ball,paddle)){
+                    changeBallDirection();
+                }
+                for (int i=0;i<Constants.gridRows;i++){
+                    for (int j=0;j<Constants.gridColumns;j++){
+                        if (CollisionDetector.didTheseTwoCollide(ball, bricks[i][j])!=CollisionDetector.CollisionType.NONE)
+                        {
+                            if(CollisionDetector.didTheseTwoCollide(ball, bricks[i][j])==CollisionDetector.CollisionType.VERTICALLY){
+                                ball.setVy(-ball.getVy());
+                            }
+                            else{
+                                ball.setVx(-ball.getVx());
+                            }
+                            if (!bricks[i][j].isItDestroyed()) bricks[i][j].hit();
+                            score+=100;
+                        }
+                    }
+                }
+                ball.move();
+            }
+            canvas.updateView(paddle,ball,bricks,lives,score,recordStorage.loadHighScore(),gameState);
+            pause(1000/60);
         }
     }
     @Override 
@@ -63,7 +90,7 @@ public class GameEngine extends GraphicsProgram{
                 if(gameState==GameState.READY || gameState==GameState.RUNNING){
                     paddle.movePaddleToLeft(Constants.paddleSpeed);
                     if (gameState==GameState.READY){
-                        ball.setX((paddle.getX()+paddle.getWidth())/2.0-ball.getRadius());
+                        ball.setX(paddle.getX()+(paddle.getWidth())/2.0-ball.getRadius());
                     }
                 }
                 break;
@@ -71,7 +98,7 @@ public class GameEngine extends GraphicsProgram{
                 if(gameState==GameState.READY || gameState==GameState.RUNNING){
                     paddle.movePaddleToRight(Constants.paddleSpeed);
                     if (gameState==GameState.READY){
-                        ball.setX((paddle.getX()+paddle.getWidth())/2.0-ball.getRadius());
+                        ball.setX(paddle.getX()+(paddle.getWidth())/2.0-ball.getRadius());
                     }
                 }
                 break;
@@ -95,5 +122,20 @@ public class GameEngine extends GraphicsProgram{
     }
     private void resetTheGame(){
         gameState=GameState.READY;
+        createAFreshGrid();
+        score=0;
+        paddle.setX((Constants.paddleXInterval[0]+Constants.paddleXInterval[1])/2.0);
+        ball.setX(paddle.getX()+paddle.getWidth()/2.0);
+        ball.setY(paddle.getY() - 2 * ball.getRadius());
+    }
+    private void changeBallDirection(){
+        double deltaX=ball.getX()+ball.getRadius()-(paddle.getX()+paddle.getWidth()/2.0);
+        double d=deltaX/(paddle.getWidth()/2.0);
+        double theta=Math.toRadians(60*d);
+        double Vy=-Math.abs(Constants.initialBallSpeed*Math.cos(theta));
+        double Vx=Constants.initialBallSpeed*Math.sin(theta);
+        ball.setVx(Vx);
+        ball.setVy(Vy);
+        ball.setY(paddle.getY() - 2 * ball.getRadius());
     }
 }

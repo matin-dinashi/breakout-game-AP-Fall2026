@@ -19,6 +19,9 @@ public class Paddle {
             x-=dx;
         }
     }
+    public void setX(double x){
+        this.x=x;
+    }
     public double getX() {
         return x;
     }

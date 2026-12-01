@@ -44,4 +44,10 @@ public class CollisionDetector {
                 (ballTop < paddleBottom);
         
     }
+    public static boolean didTheBallHitTheWallHorizantally(Ball ball){
+        return !(ball.getX()<=Constants.canvasWidth && ball.getX()>0);
+    }
+    public static boolean didTheBallHitTheWallVertically(Ball ball){
+        return !(ball.getY()<=Constants.canvasHeight-2*ball.getRadius() && ball.getY()>Constants.headingBarHeight);
+    }
 }
