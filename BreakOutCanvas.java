@@ -5,28 +5,34 @@ import acm.graphics.*;
 public class BreakOutCanvas extends GCanvas{
     private GRect paddleRect=new GRect((Constants.canvasWidth-Constants.paddleWidth)/2.0, Constants.paddleYPos,Constants.paddleWidth,Constants.paddleHeight);
     private GOval ballOval=new GOval(Constants.canvasWidth/2.0-Constants.ballRadius, Constants.paddleYPos-2*Constants.ballRadius,2*Constants.ballRadius,2*Constants.ballRadius);
+    private GRect headingBar = new GRect(0, 0, Constants.canvasWidth, Constants.headingBarHeight);
+    private GLabel scoreLabel = new GLabel("Current Score: 0");
+    private GLabel recordLabel = new GLabel("Highest Score: 0");
+    private GRect[][] brickRects=new GRect[Constants.gridRows][Constants.gridColumns];
+    private GLabel gameStatLabel=new GLabel("");
+    private GOval[] hearts = new GOval[Constants.howManyChances];
+
     public BreakOutCanvas(int lives, int score, int record){
         //ساخت خود کنواس
         setSize((int) Constants.canvasWidth,(int) Constants.canvasHeight);
         setBackground(Color.darkGray);
 
         //ساخت نوار بالا
-        GRect headingBar = new GRect(0, 0, Constants.canvasWidth, Constants.headingBarHeight);
         headingBar.setFilled(true);
         headingBar.setFillColor(Color.blue);
         add(headingBar);
 
         //ساخت تابلوی امتیاز فعلی و رکورد
-        GLabel scoreLabel = new GLabel("Current Score: " + score);
+        scoreLabel.setLabel("Current Score: "+score);
         scoreLabel.setColor(Color.WHITE);
         scoreLabel.setLocation(20, (Constants.headingBarHeight + scoreLabel.getAscent()) / 2.0 - 2);
         scoreLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
         add(scoreLabel);
 
-        GLabel recordLabel = new GLabel("Highest Score: " + record);
+        recordLabel.setLabel("Highest Score: "+record);
         recordLabel.setColor(Color.WHITE);
-        recordLabel.setLocation(40+scoreLabel.getWidth(), (Constants.headingBarHeight + recordLabel.getAscent()) / 2.0 - 2);
         recordLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+        recordLabel.setLocation(40+scoreLabel.getWidth(), (Constants.headingBarHeight + recordLabel.getAscent()) / 2.0 - 2);
         add(recordLabel);
 
         //ساخت تعداد جون های باقیمونده
@@ -43,32 +49,43 @@ public class BreakOutCanvas extends GCanvas{
                 heart.setFillColor(Color.pink);
                 heart.setColor(Color.GRAY);
             }
+            hearts[i]=heart;
             add(heart);
         }
-
+        //رنگ دادن و اضافه کردن سکو و توپ
         paddleRect.setFilled(true);
         paddleRect.setColor(Color.WHITE);
-        
+
         ballOval.setFilled(true);
         ballOval.setFillColor(Color.RED);
         ballOval.setColor(Color.RED);
         add(ballOval);
         add(paddleRect);
+
+        drawTheGrid();
+
+        gameStatLabel.setFont(new Font("SansSerif", Font.BOLD, 22));
+        gameStatLabel.setColor(Color.WHITE);
+        add(gameStatLabel);
     }
-    public void drawTheGrid(Brick[][] bricks) {
-        for (int i = 0; i < bricks.length; i++) {
-            for (int j = 0; j < bricks[0].length; j++) {
-                Brick brick = bricks[i][j];
-                if (brick != null && !brick.isItDestroyed()) {
-                    GRect brickRect = new GRect(brick.getBrickX(), brick.getBrickY(), brick.getWidth(), brick.getHeight());
-                    brickRect.setFilled(true);
-                    brickRect.setFillColor(decideTheColor(i));
-                    brickRect.setColor(Color.BLACK);
-                    add(brickRect);
-                }
-            }
+    private void drawTheGrid() {
+    double totalGridWidth = (Constants.gridColumns*Constants.brickWidth)+((Constants.gridColumns-1)*Constants.gridGaps);
+    double startX=(Constants.canvasWidth-totalGridWidth)/2.0;
+    double startY=Constants.gridMarginFromTop;
+
+    for (int i = 0; i < brickRects.length; i++) {
+        for (int j = 0; j < brickRects[0].length; j++) {
+            double x = startX + j * (Constants.brickWidth + Constants.gridGaps);
+            double y = startY + i * (Constants.brickHeight + Constants.gridGaps);
+
+            brickRects[i][j] = new GRect(x, y, Constants.brickWidth, Constants.brickHeight);
+            brickRects[i][j].setFilled(true);
+            brickRects[i][j].setFillColor(decideTheColor(i));
+            brickRects[i][j].setColor(Color.BLACK);
+            add(brickRects[i][j]);
         }
     }
+}
     public static Color decideTheColor(int row){
         switch (row%5) {
             case 0: return Color.RED;
@@ -79,5 +96,45 @@ public class BreakOutCanvas extends GCanvas{
             default: return Color.GRAY;
         }
     }
+    public void updateView(Paddle paddle, Ball ball,Brick[][] bricks,int heartsCount, int score, int record,GameEngine.GameState gameState){
+        ballOval.setLocation(ball.getX(), ball.getY());
+        paddleRect.setLocation(paddle.getX(),paddle.getY());
+        scoreLabel.setLabel("Current Score: "+score);
+        recordLabel.setLabel("Highest Score: "+Math.max(record,score));
 
+        for (int i=0;i<bricks.length;i++){
+            for (int j=0;j<bricks[0].length;j++){
+                if (bricks[i][j]!=null) brickRects[i][j].setVisible(!bricks[i][j].isItDestroyed());
+            }
+        }
+
+        for (int i = 0; i < Constants.howManyChances; i++) {
+            if (i < heartsCount) {
+                hearts[i].setFillColor(Color.RED);
+                hearts[i].setColor(Color.WHITE);
+            } else {
+                hearts[i].setFillColor(Color.PINK);
+                hearts[i].setColor(Color.GRAY);
+            }
+        }
+        if (gameState==GameEngine.GameState.RUNNING) gameStatLabel.setLabel("");
+        else{
+            switch (gameState) {
+                case READY:
+                    gameStatLabel.setLabel("Press space button to start.");
+                    break;
+                case PAUSED:
+                    gameStatLabel.setLabel("the game is paused. press P to countinue.");
+                    break;
+                case GAME_OVER:
+                    gameStatLabel.setLabel("GAME OVER. press R to play again.");
+                case VICTORY:
+                    gameStatLabel.setLabel("VICTORY! press R to play again.");
+                default:
+                    break;
+            }
+        }
+        gameStatLabel.setLocation(
+        (Constants.canvasWidth - gameStatLabel.getWidth()) / 2.0,(Constants.canvasHeight + gameStatLabel.getAscent()) / 2.0);
+    }
 }
