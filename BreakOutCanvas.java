@@ -86,7 +86,7 @@ public class BreakOutCanvas extends GCanvas{
         }
     }
 }
-    public static Color decideTheColor(int row){
+    private static Color decideTheColor(int row){
         switch (row%(Constants.numberOfDifferentColorsForBricks)) {
             case 0: return Color.RED;
             case 1: return Color.BLUE;

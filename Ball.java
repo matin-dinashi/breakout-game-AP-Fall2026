@@ -15,12 +15,6 @@ public class Ball {
         this.x+=this.vx;
         this.y+=this.vy;
     }
-    public void hitThePattle(){
-
-    }
-    public void hitBrick(){
-
-    }
     public void goBackInX(){
         this.vx=-this.vx;
     }

@@ -1,6 +1,4 @@
-import java.awt.RenderingHints.Key;
 import java.awt.event.KeyEvent;
-import acm.graphics.GCanvas;
 import acm.program.GraphicsProgram;
 
 public class GameEngine extends GraphicsProgram{
@@ -20,7 +18,7 @@ public class GameEngine extends GraphicsProgram{
 
     private int numberOfRemainigBricks=Constants.gridColumns*Constants.gridRows;
 
-    public void createAFreshGrid(){
+    private void createAFreshGrid(){
         double startX = (Constants.canvasWidth-((Constants.gridColumns-1)*(Constants.gridGaps)+(Constants.gridColumns * Constants.brickWidth)))/2.0;
         double startY = Constants.headingBarHeight+Constants.gridMarginFromTop;
 
