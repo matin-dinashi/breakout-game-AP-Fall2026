@@ -36,7 +36,7 @@ public class BreakOutCanvas extends GCanvas{
         add(recordLabel);
 
         //ساخت تعداد جون های باقیمونده
-        double startX = Constants.canvasWidth - 25 - (Constants.howManyChances * (Constants.heartsDiameter + Constants.heatsGap));
+        double startX = Constants.canvasWidth - Constants.scoreBoardMargin - (Constants.howManyChances * (Constants.heartsDiameter + Constants.heatsGap));
         double startY = (Constants.headingBarHeight - Constants.heartsDiameter) / 2.0;
 
         for (int i = 0; i < Constants.howManyChances; i++) {

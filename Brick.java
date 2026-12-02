@@ -1,5 +1,3 @@
-import java.awt.Color;
-
 public class Brick {
     private double x;
     private double y;

@@ -3,7 +3,6 @@ public final class Constants{
     public static final double canvasWidth=800.0;
     public static final double canvasHeight=600.0;
     public static final double headingBarHeight=35.0;
-    public static final int tick=60;
     public static final int gridRows=5;
     public static final int gridColumns=8;
     public static final double gridGaps=6.0;

@@ -52,13 +52,15 @@ public class GameEngine extends GraphicsProgram{
             if (gameState==GameState.RUNNING){
                 if (CollisionDetector.didTheBallHitTheWallHorizantally(ball)) ball.setVx(-ball.getVx());
                 if (CollisionDetector.didTheBallHitTheWallVertically(ball)) ball.setVy(-ball.getVy());
-                if(CollisionDetector.didTheseTwoCollide(ball,paddle) && ball.getY()>0){
+                if(CollisionDetector.didTheseTwoCollide(ball,paddle) && ball.getVy()>0){
                     changeBallDirection();
                 }
                 if(ball.getY()+2*ball.getRadius()>=Constants.canvasHeight){
                     lives--;
                     ball.setX(paddle.getX()+paddle.getWidth()/2.0-ball.getRadius());
                     ball.setY(paddle.getY()-2*ball.getRadius());
+                    ball.setVx(0);
+                    ball.setVy(0);
                     if(lives==0) {
                         recordStorage.saveHighScore(score); 
                         gameState=GameState.GAME_OVER;
