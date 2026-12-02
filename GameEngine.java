@@ -11,18 +11,11 @@ public class GameEngine extends GraphicsProgram{
     private Ball ball=new Ball(Constants.ballRadius, Constants.canvasWidth/2-Constants.ballRadius, Constants.paddleYPos-2*Constants.ballRadius, 0, 0);
     private Paddle paddle=new Paddle((Constants.canvasWidth-Constants.paddleWidth)/2.0, Constants.paddleYPos, Constants.paddleHeight, Constants.paddleWidth);
     private Brick[][] bricks=new Brick[Constants.gridRows][Constants.gridColumns];
-    private InMemoryScoreStorage recordStorage=new InMemoryScoreStorage();
+    private HighScoreStorage recordStorage=new InMemoryScoreStorage();
     private BreakOutCanvas canvas;
 
     private int score=0;
     private int lives=Constants.howManyChances;
-    public enum GameState {
-    READY,
-    RUNNING,
-    PAUSED,
-    GAME_OVER,
-    VICTORY
-    }
     private GameState gameState;
 
     private int numberOfRemainigBricks=Constants.gridColumns*Constants.gridRows;
@@ -35,7 +28,7 @@ public class GameEngine extends GraphicsProgram{
             for (int j = 0; j < bricks[0].length; j++) {
                 double x = startX + j * (Constants.brickWidth + Constants.gridGaps);
                 double y = startY + i * (Constants.brickHeight + Constants.gridGaps);
-                bricks[i][j] = new Brick(x, y, BreakOutCanvas.decideTheColor(i).toString(), Constants.brickWidth, Constants.brickHeight);
+                bricks[i][j] = new Brick(x, y, Constants.brickWidth, Constants.brickHeight);
             }
         }
     }
@@ -140,7 +133,7 @@ public class GameEngine extends GraphicsProgram{
         double d=deltaX/(paddle.getWidth()/2.0);
         if (d>=0) d=Math.min(1, d);
         else d=Math.max(-1, d);
-        double theta=Math.toRadians(60*d);
+        double theta=Math.toRadians(Constants.changeBallDirectionAngle*d);
         double Vy=-Math.abs(Constants.initialBallSpeed*Math.cos(theta));
         double Vx=Constants.initialBallSpeed*Math.sin(theta);
         ball.setVx(Vx);
@@ -161,7 +154,7 @@ public class GameEngine extends GraphicsProgram{
                         ball.setVx(-ball.getVx());
                     }
                     if (!bricks[i][j].isItDestroyed()) bricks[i][j].hit();
-                    score+=100;
+                    score+=Constants.brickHitScore;
                     return;
                 }
             }

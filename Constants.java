@@ -22,5 +22,11 @@ public final class Constants{
     public static final double gridMarginFromTop=60.0;
     public static final int theAnimationRate=60;
     public static final int howMuchTimeToWaitAtEachIteration=1000/theAnimationRate;
+    public static final int brickHitScore=100;
+    public static final double changeBallDirectionAngle=60.0;
+    public static final int fontSizeForScoringBoard=14;
+    public static final int fotSizeForGameStateMessage=22;
+    public static final int scoreBoardMargin=20;
+    public static final int numberOfDifferentColorsForBricks=5; //برای بیشتر از 5 باید دستی در برنامه تغییری ایجاد کرد وگرنه رنگ تکراری خواهیم داشت
 
 }

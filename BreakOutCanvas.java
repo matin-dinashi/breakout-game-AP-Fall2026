@@ -25,14 +25,14 @@ public class BreakOutCanvas extends GCanvas{
         //ساخت تابلوی امتیاز فعلی و رکورد
         scoreLabel.setLabel("Current Score: 0000");
         scoreLabel.setColor(Color.WHITE);
-        scoreLabel.setLocation(20, (Constants.headingBarHeight + scoreLabel.getAscent()) / 2.0 - 2);
-        scoreLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+        scoreLabel.setLocation(Constants.scoreBoardMargin, (Constants.headingBarHeight + scoreLabel.getAscent()) / 2.0);
+        scoreLabel.setFont(new Font("SansSerif", Font.BOLD, Constants.fontSizeForScoringBoard));
         add(scoreLabel);
 
         recordLabel.setLabel("Highest Score: "+record);
         recordLabel.setColor(Color.WHITE);
-        recordLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
-        recordLabel.setLocation(40+scoreLabel.getWidth(), (Constants.headingBarHeight + recordLabel.getAscent()) / 2.0 - 2);
+        recordLabel.setFont(new Font("SansSerif", Font.BOLD, Constants.fontSizeForScoringBoard));
+        recordLabel.setLocation(2*Constants.scoreBoardMargin+scoreLabel.getWidth(), (Constants.headingBarHeight + recordLabel.getAscent()) / 2.0);
         add(recordLabel);
 
         //ساخت تعداد جون های باقیمونده
@@ -64,7 +64,7 @@ public class BreakOutCanvas extends GCanvas{
 
         drawTheGrid();
 
-        gameStatLabel.setFont(new Font("SansSerif", Font.BOLD, 22));
+        gameStatLabel.setFont(new Font("SansSerif", Font.BOLD, Constants.fotSizeForGameStateMessage));
         gameStatLabel.setColor(Color.WHITE);
         add(gameStatLabel);
     }
@@ -87,7 +87,7 @@ public class BreakOutCanvas extends GCanvas{
     }
 }
     public static Color decideTheColor(int row){
-        switch (row%5) {
+        switch (row%(Constants.numberOfDifferentColorsForBricks)) {
             case 0: return Color.RED;
             case 1: return Color.BLUE;
             case 2: return Color.GREEN;
@@ -96,7 +96,7 @@ public class BreakOutCanvas extends GCanvas{
             default: return Color.GRAY;
         }
     }
-    public void updateView(Paddle paddle, Ball ball,Brick[][] bricks,int heartsCount, int score, int record,GameEngine.GameState gameState){
+    public void updateView(Paddle paddle, Ball ball,Brick[][] bricks,int heartsCount, int score, int record,GameState gameState){
         ballOval.setLocation(ball.getX(), ball.getY());
         paddleRect.setLocation(paddle.getX(),paddle.getY());
         scoreLabel.setLabel("Current Score: "+score);
@@ -117,7 +117,7 @@ public class BreakOutCanvas extends GCanvas{
                 hearts[i].setColor(Color.GRAY);
             }
         }
-        if (gameState==GameEngine.GameState.RUNNING) gameStatLabel.setLabel("");
+        if (gameState==GameState.RUNNING) gameStatLabel.setLabel("");
         else{
             switch (gameState) {
                 case READY:
