@@ -23,6 +23,11 @@ public class CollisionDetector {
         if (!didCollide){
             return CollisionType.NONE;
         }
+        if (ball.getVx()==0){
+            return CollisionType.VERTICALLY;
+        }else if(ball.getVy()==0){
+            return CollisionType.HORIZONTALLY;
+        }
         if (isItVerticalCOllision(Math.min(ballRight - brickLeft, brickRight - ballLeft), Math.min(ballBottom - brickTop, brickBottom - ballTop))) return CollisionType.VERTICALLY;
         else return CollisionType.HORIZONTALLY;
     }
@@ -45,7 +50,7 @@ public class CollisionDetector {
         
     }
     public static boolean didTheBallHitTheWallHorizantally(Ball ball){
-        return !(ball.getX()<=Constants.canvasWidth && ball.getX()>0);
+        return !(ball.getX()+2*ball.getRadius()<=Constants.canvasWidth && ball.getX()>0);
     }
     public static boolean didTheBallHitTheWallVertically(Ball ball){
         return !(ball.getY()>Constants.headingBarHeight);

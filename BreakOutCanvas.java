@@ -23,7 +23,7 @@ public class BreakOutCanvas extends GCanvas{
         add(headingBar);
 
         //ساخت تابلوی امتیاز فعلی و رکورد
-        scoreLabel.setLabel("Current Score: "+score);
+        scoreLabel.setLabel("Current Score: 0000");
         scoreLabel.setColor(Color.WHITE);
         scoreLabel.setLocation(20, (Constants.headingBarHeight + scoreLabel.getAscent()) / 2.0 - 2);
         scoreLabel.setFont(new Font("SansSerif", Font.BOLD, 14));

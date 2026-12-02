@@ -15,10 +15,12 @@ public final class Constants{
     public static final double[] paddleXInterval={0,700};
     public static final double ballRadius=8.0;
     public static final double initialBallSpeed=6.0;
-    public static final double paddleSpeed=20.0;
+    public static final double paddleSpeed=8.0;
     public static final int howManyChances=3;
     public static final double heartsDiameter=12.0;
     public static final double heatsGap=8.0;
     public static final double gridMarginFromTop=60.0;
+    public static final int theAnimationRate=60;
+    public static final int howMuchTimeToWaitAtEachIteration=1000/theAnimationRate;
 
 }

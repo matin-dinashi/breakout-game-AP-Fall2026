@@ -10,14 +10,10 @@ public class Paddle {
         this.width=width;
     }
     public void movePaddleToRight(double dx){
-        if ((x+dx<=Constants.paddleXInterval[1])){
-            x+=dx;
-        }
+        x=Math.min(Constants.paddleXInterval[1],x+dx);
     }
     public void movePaddleToLeft(double dx){
-        if ((x-dx>=Constants.paddleXInterval[0])){
-            x-=dx;
-        }
+        x=Math.max(Constants.paddleXInterval[0],x-dx);
     }
     public void setX(double x){
         this.x=x;

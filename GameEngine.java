@@ -61,44 +61,30 @@ public class GameEngine extends GraphicsProgram{
             if (gameState==GameState.RUNNING){
                 if (CollisionDetector.didTheBallHitTheWallHorizantally(ball)) ball.setVx(-ball.getVx());
                 if (CollisionDetector.didTheBallHitTheWallVertically(ball)) ball.setVy(-ball.getVy());
-                if(CollisionDetector.didTheseTwoCollide(ball,paddle)){
+                if(CollisionDetector.didTheseTwoCollide(ball,paddle) && ball.getY()>0){
                     changeBallDirection();
                 }
-                if(ball.getY()>=Constants.canvasHeight){
+                if(ball.getY()+2*ball.getRadius()>=Constants.canvasHeight){
                     lives--;
                     ball.setX(paddle.getX()+paddle.getWidth()/2.0-ball.getRadius());
                     ball.setY(paddle.getY()-2*ball.getRadius());
-                    gameState=GameState.READY;
-                }
-                for (int i=0;i<Constants.gridRows;i++){
-                    for (int j=0;j<Constants.gridColumns;j++){
-                        if (CollisionDetector.didTheseTwoCollide(ball, bricks[i][j])!=CollisionDetector.CollisionType.NONE)
-                        {
-                            numberOfRemainigBricks--;
-                            if(CollisionDetector.didTheseTwoCollide(ball, bricks[i][j])==CollisionDetector.CollisionType.VERTICALLY){
-                                ball.setVy(-ball.getVy());
-                            }
-                            else{
-                                ball.setVx(-ball.getVx());
-                            }
-                            if (!bricks[i][j].isItDestroyed()) bricks[i][j].hit();
-                            score+=100;
-                            break;
-                        }
+                    if(lives==0) {
+                        recordStorage.saveHighScore(score); 
+                        gameState=GameState.GAME_OVER;
+                        continue;
+                    }else{
+                        gameState=GameState.READY;
                     }
                 }
+                hitBrickAnalysis();
                 ball.move();
-                
-                if(lives==0) {
-                    recordStorage.saveHighScore(score);
-                    gameState=GameState.GAME_OVER;
-                }else if(numberOfRemainigBricks==0){
+                if(numberOfRemainigBricks==0){
                     recordStorage.saveHighScore(score);
                     gameState=GameState.VICTORY;
                 }
             }
             canvas.updateView(paddle,ball,bricks,lives,score,recordStorage.loadHighScore(),gameState);
-            pause(1000/60);
+            pause(Constants.howMuchTimeToWaitAtEachIteration);
         }
     }
     @Override 
@@ -139,6 +125,7 @@ public class GameEngine extends GraphicsProgram{
         }
     }
     private void resetTheGame(){
+        recordStorage.saveHighScore(score);
         gameState=GameState.READY;
         createAFreshGrid();
         score=0;
@@ -151,11 +138,33 @@ public class GameEngine extends GraphicsProgram{
     private void changeBallDirection(){
         double deltaX=ball.getX()+ball.getRadius()-(paddle.getX()+paddle.getWidth()/2.0);
         double d=deltaX/(paddle.getWidth()/2.0);
+        if (d>=0) d=Math.min(1, d);
+        else d=Math.max(-1, d);
         double theta=Math.toRadians(60*d);
         double Vy=-Math.abs(Constants.initialBallSpeed*Math.cos(theta));
         double Vx=Constants.initialBallSpeed*Math.sin(theta);
         ball.setVx(Vx);
         ball.setVy(Vy);
         ball.setY(paddle.getY() - 2 * ball.getRadius());
+    }
+    private void hitBrickAnalysis(){
+        
+        for (int i=0;i<Constants.gridRows;i++){
+            for (int j=0;j<Constants.gridColumns;j++){
+                if (CollisionDetector.didTheseTwoCollide(ball, bricks[i][j])!=CollisionDetector.CollisionType.NONE)
+                {
+                    numberOfRemainigBricks--;
+                    if(CollisionDetector.didTheseTwoCollide(ball, bricks[i][j])==CollisionDetector.CollisionType.VERTICALLY){
+                        ball.setVy(-ball.getVy());
+                    }
+                    else{
+                        ball.setVx(-ball.getVx());
+                    }
+                    if (!bricks[i][j].isItDestroyed()) bricks[i][j].hit();
+                    score+=100;
+                    return;
+                }
+            }
+        }
     }
 }
